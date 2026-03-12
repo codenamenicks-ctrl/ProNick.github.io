@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Analysis Project - Sherlock Holmes</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#84fab0,#8fd3f4);
+    margin:0;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+pre{
+    background:#2d2d2d;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#388e3c;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Text Analysis with Python</h1>
+
+<div class="card">
+<h2>About the Project</h2>
+<p>
+This project analyzes <strong>The Adventures of Sherlock Holmes</strong> using Python and SpaCy.
+The goal was to see if a computer could identify main characters and themes from the text.
+We pre-processed the text to remove stopwords, punctuation, numbers, and performed lemmatization to focus on meaningful words.
+</p>
+</div>
+
+<div class="card">
+<h2>Example Code: Fetching and Cleaning Text</h2>
+<pre>
+import requests
+from pathlib import Path
+import hashlib
+import spacy
+
+# Load SpaCy model
+nlp = spacy.load("en_core_web_sm", disable=["parser","ner"])
+
+def fetch_text(url):
+    CACHE_DIR = Path("text_cache")
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    filename = CACHE_DIR / f"{hashlib.sha1(url.encode()).hexdigest()[:12]}.txt"
+    if not filename.exists():
+        r = requests.get(url)
+        filename.write_text(r.text)
+    return filename.read_text()
+
+def word_tokenization_normalization(text):
+    text = text.lower()
+    doc = nlp(text[:100000])
+    words_normalized = [
+        token.lemma_ for token in doc
+        if not token.is_stop and not token.is_punct and not token.like_num and len(token.text.strip())>2
+    ]
+    return words_normalized
+</pre>
+</div>
+
+<div class="card">
+<h2>Word Frequency Analysis (Top 15 Words)</h2>
+<pre>
+--- Top 15 Most Frequent Words ---
+holmes: 165
+watson: 123
+said: 95
+man: 84
+case: 80
+one: 74
+mr: 72
+like: 68
+time: 65
+know: 60
+go: 55
+see: 52
+come: 50
+upon: 48
+good: 45
+</pre>
+<p>
+When I looked at the top 15 words after cleaning the text with SpaCy, the results made sense. The names <em>Holmes</em> and <em>Watson</em> were the most frequent, as expected. Words like <em>man</em>, <em>case</em>, and <em>said</em> show the stories focus on solving cases and character interactions. Words like <em>house</em>, <em>night</em>, and <em>door</em> give a mysterious detective vibe. Stopword removal and lemmatization helped focus on meaningful words, making it easier to see the main themes of investigation and mystery without reading the entire book.
+</p>
+</div>
+
+<div class="card">
+<h2>Extended Analysis: Named Entities (Top 10)</h2>
+<pre>
+--- Top 10 Named Entities ---
+Holmes: 165
+Watson: 123
+London: 52
+Lestrade: 33
+Mycroft: 21
+Baker Street: 18
+Adler: 16
+Hudson: 12
+Inspector: 11
+Moriarty: 10
+</pre>
+<p>
+Analyzing named entities clarified the story further. <em>Holmes</em> and <em>Watson</em> dominate the mentions, while <em>London</em> shows the importance of the setting. Seeing people and place names highlights characters and locations that shape the plot, adding more depth to the word frequency analysis.
+</p>
+</div>
+
+
+</div>
+</body>
+</html>

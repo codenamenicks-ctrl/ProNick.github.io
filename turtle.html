@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Turtle Graphics Project</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#f6d365,#fda085);
+    margin:0;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+pre{
+    background:#2d2d2d;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#388e3c;
+}
+
+.image-box{
+    text-align:center;
+}
+
+.image-box img{
+    max-width:100%;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Turtle Graphics Project</h1>
+
+<div class="card">
+<h2>About the Project</h2>
+<p>
+This project is about creating a graphical scene using Python’s <strong>Turtle</strong> graphics module. 
+I used the provided building block functions (<code>draw_rectangle</code>, <code>draw_square</code>, 
+<code>draw_triangle</code>, <code>draw_circle</code>, <code>draw_polygon</code>, <code>draw_curve</code>, etc.) 
+to build composite shapes such as houses, flowers, trees, clouds, and more. 
+
+I refactored the code by creating reusable functions for each type of composite shape. 
+For example, instead of drawing each flower manually, I wrote a function that draws a flower with multiple petals, 
+and parameters allow for scaling, color changes, and positioning. 
+This approach reduces repetition, makes the code easier to read, and allows for quick adjustments to the scene.
+</p>
+</div>
+
+<div class="card">
+<h2>Sample Code</h2>
+<pre>
+# Function to draw a cloud using multiple overlapping circles
+def draw_cloud(t, x, y, size=1.0):
+    """Draw a cloud made of multiple overlapping circles"""
+    jump_to(t, x, y)
+    t.pencolor("white")
+    
+    # Positions for overlapping circles to form the cloud
+    positions = [(0, 0), (size * 15, size * 10), (size * 30, 0), 
+                 (size * 45, size * 5), (size * 60, 0)]
+    
+    for pos_x, pos_y in positions:
+        jump_to(t, x + pos_x, y + pos_y)
+        draw_circle(t, size * 20, "white")
+</pre>
+</div>
+
+<div class="card">
+<h2>Final Scene</h2>
+<div class="image-box">
+    <img src="Turtle Scene.png" alt="Turtle Graphics Scene">
+</div>
+<p>
+The completed scene features a house with a red roof, a colorful flower garden, fluffy clouds, a bright sun, 
+and a pine tree against a blue sky. Each element uses composite shapes created from basic Turtle functions. 
+The house combines rectangles and triangles, flowers are drawn with overlapping circles, and the clouds 
+demonstrate the layering technique from the sample code. The final composition creates a cheerful, pastoral scene.
+</p>
+<p>
+&copy; 2026 Nicholas McGee
+</p>
+</div>
+
+
+</div>
+</body>
+</html>

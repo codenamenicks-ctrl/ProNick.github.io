@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Processing Project - Pride and Prejudice</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    margin:0;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+pre{
+    background:#2d2d2d;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#388e3c;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Text Processing with Python</h1>
+
+<div class="card">
+<h2>About the Project</h2>
+<p>
+This project analyzes an excerpt from Jane Austen's <strong>Pride and Prejudice</strong> using Python.
+It demonstrates both basic string processing and advanced natural language processing with SpaCy.
+The program calculates text statistics and finds the most frequent words, showing how NLP techniques improve understanding of the text.
+</p>
+</div>
+
+<div class="card">
+<h2>Example Code: Word Frequency Analysis</h2>
+<pre>
+# Basic word count
+def get_word_counts(text):
+    word_counts = {}
+    for line in text.splitlines():
+        for word in line.split():
+            word = word.lower()
+            word_counts[word] = word_counts.get(word, 0) + 1
+    return word_counts
+
+# SpaCy word tokenization and normalization
+def word_tokenization_normalization(text):
+    text = text.lower()
+    doc = nlp(text)
+    words_normalized = [
+        token.lemma_ for token in doc
+        if not token.is_stop and not token.is_punct and not token.like_num and len(token.text.strip())>2
+    ]
+    return words_normalized
+</pre>
+</div>
+
+<div class="card">
+<h2>Word Frequency Analysis</h2>
+<pre>
+Top 10 Words (Basic Processing):
+the: 76
+to: 34
+of: 32
+and: 29
+her: 25
+i: 22
+a: 21
+in: 19
+was: 18
+it: 16
+
+Top 15 Words (SpaCy Processing):
+elizabeth: 12
+darcy: 10
+bennet: 8
+sister: 7
+mrs: 6
+jane: 6
+say: 5
+think: 5
+miss: 5
+good: 5
+family: 5
+love: 5
+know: 4
+time: 4
+friend: 4
+</pre>
+<p>
+Using basic word counts, the most frequent words were common words like “the”, “to”, and “of”, which appear a lot in any English text but don’t reveal much about the story. After SpaCy processing, stop words were removed, words were lemmatized, and meaningful words like character names (<em>Elizabeth</em>, <em>Darcy</em>, <em>Bennet</em>) and themes (family, love, friends) emerged. This makes it easier to understand the main ideas and themes in the text.
+</p>
+</div>
+
+
+
+</div>
+</body>
+</html>
